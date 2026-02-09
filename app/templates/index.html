@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocalización - Búsqueda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="search-box">
+            <h1>🌍 Buscador de Lugares</h1>
+            <p class="subtitle">Encuentra cualquier lugar en el mapa</p>
+            
+            {% if error %}
+            <div class="error-message">
+                ⚠️ {{ error }}
+            </div>
+            {% endif %}
+            
+            <form method="POST" action="/map">
+                <div class="input-group">
+                    <input type="text" 
+                           name="place" 
+                           placeholder="Ej: Dolores Hidalgo, Guanajuato" 
+                           required
+                           class="search-input">
+                    <button type="submit" class="search-button">Buscar 🔍</button>
+                </div>
+            </form>
+            
+            <div class="examples">
+                <p><strong>Ejemplos:</strong></p>
+                <ul>
+                    <li>Dolores Hidalgo, Guanajuato</li>
+                    <li>Torre Eiffel, París</li>
+                    <li>Estadio Azteca, México</li>
+                    <li>Central Park, Nueva York</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

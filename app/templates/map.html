@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa - {{ place }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="map-container">
+        <div class="map-header">
+            <h1>📍 Ubicación Encontrada</h1>
+            <p class="location-name">{{ place }}</p>
+            <p class="coordinates">Coordenadas: {{ lat }}, {{ lon }}</p>
+            <a href="/" class="back-button">← Nueva Búsqueda</a>
+        </div>
+        
+        <div id="map"></div>
+    </div>
+
+    <script>
+        // Inicializar el mapa
+        var map = L.map('map').setView([{{ lat }}, {{ lon }}], 13);
+
+        // Agregar capa de mosaicos de OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Agregar marcador en la ubicación
+        var marker = L.marker([{{ lat }}, {{ lon }}]).addTo(map);
+        
+        // Agregar popup al marcador
+        marker.bindPopup("<b>{{ place }}</b><br>Lat: {{ lat }}<br>Lon: {{ lon }}").openPopup();
+    </script>
+</body>
+</html>
